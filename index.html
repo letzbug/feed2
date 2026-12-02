@@ -5,7 +5,7 @@ body{background:white}main{max-width:none;padding:0;margin:0}.stage{border:0;bor
 </style></head><body><main><section class="stage" aria-label="Dernières publications"><div id="content" aria-live="off"><div class="status" role="status">Chargement des actualités…</div></div><div class="progress" hidden aria-hidden="true"><i id="bar"></i></div></section><nav hidden class="controls" aria-label="Navigation des publications"><button id="prev" disabled aria-label="Publication précédente">←</button><span class="count" id="count">– / –</span><button id="next" disabled aria-label="Publication suivante">→</button><button id="pause" disabled>Pause</button></nav><footer hidden id="info">Source : Université populaire Luxembourg</footer></main><script>
 'use strict';
 const API='https://www.unipop.lu/wp-json/wp/v2/fb'; // or replace with your approved proxy URL
-const PERIOD=12000, REFRESH=600000, MAX_POSTS=10;const $=id=>document.getElementById(id);let posts=[],index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,last=performance.now(),loading=false;
+const PERIOD=6000, REFRESH=600000, MAX_POSTS=10;const $=id=>document.getElementById(id);let posts=[],index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,last=performance.now(),loading=false;
 const safeUrl=(v)=>{if(typeof v!=='string')return '';try{let u=new URL(v,'https://www.unipop.lu');return u.protocol==='https:'?u.href:''}catch{return ''}};
 function str(v){return typeof v==='string'?v:typeof v?.rendered==='string'?v.rendered:''}
 function plain(v){let s=str(v);let doc=new DOMParser().parseFromString(s,'text/html');return doc.body.textContent||''}
